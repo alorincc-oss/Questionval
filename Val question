@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Varela+Round&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --mocha-brown: #6d4c41;
+            --milk-cream: #fff9f0;
+            --heart-red: #ff5e6c;
+            --soft-peach: #ffeadb;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--soft-peach);
+            background-image: radial-gradient(#ffcad4 1px, transparent 1px);
+            background-size: 20px 20px;
+            font-family: 'Varela Round', sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(109, 76, 65, 0.2);
+            text-align: center;
+            width: 380px;
+            max-width: 85%;
+            border: 5px solid var(--mocha-brown);
+            z-index: 10;
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            color: var(--mocha-brown);
+            font-size: 1.8rem;
+            margin: 15px 0;
+        }
+
+        .gif-frame {
+            height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .gif-frame img {
+            max-height: 100%;
+            border-radius: 10px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            height: 50px;
+            align-items: center;
+        }
+
+        button {
+            padding: 12px 28px;
+            border-radius: 20px;
+            border: none;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Fredoka One', cursive;
+        }
+
+        #yesBtn {
+            background-color: var(--heart-red);
+            color: white;
+            box-shadow: 0 4px 0px #d43f4b;
+        }
+
+        #yesBtn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 0px #d43f4b;
+        }
+
+        #noBtn {
+            background-color: #bcaaa4;
+            color: white;
+            box-shadow: 0 4px 0px #8d6e63;
+        }
+
+        #success-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .message-text {
+            color: var(--mocha-brown);
+            font-size: 1.2rem;
+            line-height: 1.5;
+            margin-top: 15px;
+        }
+
+        /* Small heart animation */
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            color: var(--heart-red);
+            user-select: none;
+            pointer-events: none;
+            animation: moveHearts 4s linear infinite;
+        }
+
+        @keyframes moveHearts {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div id="ask-screen">
+            <div class="gif-frame">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHIycG00dnR4bmZ0Z3B0ZzB6Z2w5aWd6bHc5aGZlMmx4Z2phbzh5Z24mZXA9djFfaW50ZXJuYWxfZ2lmX2J5X2lkJmN0PXM/U6Xl4419mR2G6N1mRw/giphy.gif" alt="Milk Bear Asking">
+            </div>
+            <h1>Will you be my Valentine?</h1>
+            <div class="btn-container">
+                <button id="yesBtn" onclick="showLove()">YES! ❤️</button>
+                <button id="noBtn" onmouseover="dodge()" onclick="dodge()">No</button>
+            </div>
+        </div>
+
+        <div id="success-screen">
+            <div class="gif-frame">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbm94bmQ4b3F4aG55b3F4aG55b3F4aG55b3F4aG55b3F4aG55YiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/MDJ9IbxxvDUQM/giphy.gif" alt="Milk and Mocha Love">
+            </div>
+            <h1>Yay! Happy Valentine's!</h1>
+            <p class="message-text">Thank you for making me very happy cariño ❤️</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        function dodge() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = "fixed";
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        }
+
+        function showLove() {
+            document.getElementById('ask-screen').style.display = "none";
+            document.getElementById('success-screen').style.display = "flex";
+            
+            // Fancy Heart Confetti
+            var count = 200;
+            var defaults = { origin: { y: 0.7 } };
+
+            function fire(particleRatio, opts) {
+              confetti({
+                ...defaults,
+                ...opts,
+                particleCount: Math.floor(count * particleRatio)
+              });
+            }
+
+            fire(0.25, { spread: 26, startVelocity: 55 });
+            fire(0.2, { spread: 60 });
+            fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+            fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+            fire(0.1, { spread: 120, startVelocity: 45 });
+        }
+
+        // Background heart generator
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.bottom = '-10px';
+            heart.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }, 500);
+    </script>
+</body>
+</html>
